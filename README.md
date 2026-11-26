@@ -13,9 +13,11 @@ Como vimos até Estruturas de Dados na faculdade, vamos usar alguns conceitos de
 ## 📅 Biblioteca iCalendar para Python
 
 Usaremos a biblioteca ICS para python.
+
 * Documentação → [ICS Documentation](https://pypi.org/project/ics/)
 
 Exemplo de uso:
+
 ```py
 # importar apenas as classes Calendar e Event da biblioteca.
 from ics import Calendar, Event
@@ -37,17 +39,21 @@ with open('my.ics', 'w') as my_file:
     my_file.writelines(c.serialize_iter())
 # and it's done !
 ```
+
 * Para instalar:
+
 ```powershell
-$ pip install ics
+pip install ics
 ```
 
 ## 🌐 Biblioteca Playwright (Automação de Navegador)
 
 Usaremos o Playwright para simular o Google Chrome. Como a PUCPR exige login, ele vai digitar nosso usuário e senha automaticamente e carregar as tarefas.
+
 * Documentação → [Playwright Documentation](https://playwright.dev/python/docs/intro)
 
 Exemplo de uso:
+
 ```py
 # Importamos a função de sincronização do navegador
 from playwright.sync_api import sync_playwright
@@ -65,18 +71,22 @@ with sync_playwright() as p:
 
     browser.close()
 ```
+
 * Para instalar (instala a biblioteca e os navegadores de fundo):
+
 ```powershell
-$ pip install playwright
-$ playwright install chromium
+pip install playwright
+playwright install chromium
 ```
 
 ## 🔍 Biblioteca BeautifulSoup4 (Extração de Dados)
 
 Usaremos o BS4 para ler o HTML gigante que o Playwright pegou e encontrar exatamente as "tags" onde estão escritos os nomes das atividades e as datas de entrega.
+
 * Documentação → [BeautifulSoup Documentation](https://www.crummy.com/software/BeautifulSoup/bs4/doc/)
 
 Exemplo de uso:
+
 ```py
 from bs4 import BeautifulSoup
 
@@ -91,9 +101,11 @@ titulo = soup.find('h1').text
 print(titulo)
 # Resultado esperado no terminal: Trabalho de Python
 ```
+
 * Para instalar:
+
 ```powershell
-$ pip install beautifulsoup4
+pip install beautifulsoup4
 ```
 
 ## 🚀 Ambiente de Desenvolvimento Rápido (Deep Freeze)
@@ -102,6 +114,7 @@ Como os PCs dos laboratórios da faculdade têm **Deep Freeze** (zeram ao reinic
 
 ### 1. Arquivo `requirements.txt`
 Este arquivo diz ao Python quais bibliotecas nosso projeto precisa. Ele deve ficar na pasta raiz com este conteúdo:
+
 ```text
 ics
 playwright
@@ -110,6 +123,7 @@ beautifulsoup4
 
 ### 2. Script `setup.ps1`
 Crie um arquivo chamado `setup.ps1` na mesma pasta do projeto. Ele cria o ambiente virtual (`.venv`) e instala as bibliotecas:
+
 ```powershell
 Write-Host "🚀 Iniciando configuração do ambiente..." -ForegroundColor Green
 
@@ -131,12 +145,16 @@ $env:NODE_TLS_REJECT_UNAUTHORIZED="0"
 ```
 
 ### 3. Como usar o `.venv` no dia a dia
+
 * **Para Entrar (Ativar):**
+
   ```powershell
   .\.venv\Scripts\Activate.ps1
   ```
+
   *(Se der erro vermelho de permissão, rode isso primeiro: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process` e tente de novo).*
 * **Para Sair (Desativar):**
+
   ```powershell
   deactivate
   ```
@@ -146,26 +164,30 @@ $env:NODE_TLS_REJECT_UNAUTHORIZED="0"
 Fluxo de trabalho diário no PC da faculdade:
 
 **1. Baixar o projeto pela primeira vez (Clonar):**
+
 ```powershell
-$ git clone https://github.com/SEU_USUARIO/NOME_DO_REPOSITORIO.git
-$ cd NOME_DO_REPOSITORIO
+git clone https://github.com/SEU_USUARIO/NOME_DO_REPOSITORIO.git
+cd NOME_DO_REPOSITORIO
 ```
 
 **2. Puxar atualizações do grupo (Fetch e Pull):**
+
 ```powershell
-$ git fetch origin
-$ git pull origin main
+git fetch origin
+git pull origin main
 ```
 
 **📝 Obs Importante: Configurando seu Usuário no Git**
 O que motiva essa necessidade? O Git precisa saber **quem** está enviando o código. Como o *Deep Freeze* zera o PC, ele apaga suas configurações. Antes de salvar algo (dar commit), configure:
+
 ```powershell
-$ git config --global user.name "Seu Nome e Sobrenome"
-$ git config --global user.email "seu.email@exemplo.com"
+git config --global user.name "Seu Nome e Sobrenome"
+git config --global user.email "seu.email@exemplo.com"
 ```
 
 **3. Autorizar a execução de scripts no terminal:**
+
 ```powershell
-$ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-$ .\setup.ps1
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\setup.ps1
 ```
